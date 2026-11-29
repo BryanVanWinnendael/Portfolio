@@ -29,6 +29,7 @@ interface Props {
 const { title, description, icon, sections, images = [] } = Astro.props;
 const sectionId = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
+const isPhoneGallery = images.some((image) => image.src.height > image.src.width);
 const widthsFor = (width: number) => [...[560, 1120].filter((candidate) => candidate < width), width];
 
 const githubPath =
@@ -61,7 +62,11 @@ const isGithub = (href: string) => {
 
     <main id="main" class="project-content" tabindex="-1">
       {images.length > 0 && (
-        <section class="project-gallery" aria-label={`${title} screenshots`}>
+        <section
+          class:list={['project-gallery', { 'project-gallery--strip': isPhoneGallery }]}
+          aria-label={`${title} screenshots`}
+          tabindex={isPhoneGallery ? 0 : undefined}
+        >
           {images.map((image, index) => (
             <figure
               class:list={[

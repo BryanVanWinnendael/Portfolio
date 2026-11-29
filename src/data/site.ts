@@ -70,6 +70,12 @@ export const projectGroups = [
     label: 'Selected work',
     projects: [
       {
+        name: 'Plouto',
+        icon: '/icons/plouto.png',
+        note: 'A private, local-only net worth tracker for iPhone. Manual balance snapshots, history charts and comparison — no account, bank link or cloud.',
+        href: '/works/plouto',
+      },
+      {
         name: 'Shopping List',
         icon: '/icons/shopping-list.png',
         note: 'Collaborative shopping list and recipe app with real-time sync, built with Expo, React Native and a Go microservice backend.',

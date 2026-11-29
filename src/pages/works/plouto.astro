@@ -1,0 +1,52 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjectImages } from '../../data/projectImages';
+---
+
+<ProjectPage
+  title="Plouto"
+  description="A private, local-only net worth tracker for iPhone."
+  icon="/icons/plouto.png"
+  images={getProjectImages('plouto')}
+  sections={[
+    {
+      title: 'What it is',
+      items: [
+        { text: 'A net worth ledger for people who want to track their balances without linking a bank account, creating an online account or sending their numbers to a cloud service. You check in whenever you want; the app shows exactly how current the number is.' },
+      ],
+    },
+    {
+      title: 'Features',
+      items: [
+        { text: 'Record balances as snapshots — one dated check-in, prefilled from the last observation but never marked verified until you tick it.' },
+        { text: 'A net worth or assets line chart with pinch zoom and point selection that becomes the comparison date.' },
+        { text: 'Allocation by category, account or liquidity, plus yearly summaries and a category filter.' },
+        { text: 'Two-way snapshot compare with like-for-like coverage — missing accounts are never zero-filled and balance changes are never called returns.' },
+        { text: 'Multi-currency accounts with effective-dated rates stored locally; totals are marked incomplete when a rate is missing.' },
+        { text: 'Optional app lock, a monthly local reminder, and JSON backup export and import with a filename prompt.' },
+        { text: 'Stale and never-observed accounts are flagged so an old balance never reads as live data.' },
+      ],
+    },
+    {
+      title: 'Built with',
+      items: [
+        { text: 'Expo + React Native + TypeScript, Expo Router and app-private SQLite' },
+        { text: 'decimal.js for exact money math, react-native-svg for the charts and Reanimated for motion' },
+      ],
+    },
+    {
+      title: 'Privacy',
+      items: [
+        { text: 'No backend, account, login, sync, bank APIs, analytics, ads or tracking SDKs — the app makes no financial network calls.' },
+        { text: 'All data stays in local SQLite on the device; exported JSON backups are plain text and are never uploaded.' },
+      ],
+    },
+    {
+      title: 'Get it',
+      items: [
+        { text: 'Plouto on the App Store (iPhone)', href: 'https://apps.apple.com/app/plouto-05a63c/id6822832648' },
+        { text: 'Plouto (GitHub)', href: 'https://github.com/BryanVanWinnendael/Plouto' },
+      ],
+    },
+  ]}
+/>

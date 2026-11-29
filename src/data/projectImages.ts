@@ -6,6 +6,12 @@ const modules = import.meta.glob<ImageMetadata>('../assets/projects/*/*.webp', {
 });
 
 const altText: Record<string, string[]> = {
+  plouto: [
+    'Plouto overview with the latest net worth and a growth chart',
+    'Plouto history with an allocation donut chart',
+    'Plouto accounts list with balances and observation dates',
+    'Plouto settings with appearance, backup, app lock and privacy',
+  ],
   'shopping-list': [
     'Shopping List app shown on three phone screens',
     'Shopping List architecture diagram',
