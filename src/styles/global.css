@@ -482,7 +482,7 @@ a {
 
 .catalog-row {
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
   align-items: center;
   gap: 10px;
   padding: 13px 8px;
@@ -500,9 +500,9 @@ a {
 
 .tile {
   flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   object-fit: contain;
 }
 
@@ -681,9 +681,9 @@ textarea {
 
 .project-icon {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
   object-fit: cover;
 }
 
