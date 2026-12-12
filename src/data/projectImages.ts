@@ -12,6 +12,12 @@ const altText: Record<string, string[]> = {
     'Plouto accounts list with balances and observation dates',
     'Plouto settings with appearance, backup, app lock and privacy',
   ],
+  'go-things': [
+    'Go Hub store with the featured app and the list of apps in the suite',
+    'Go Post HTTP workspace with a request and its JSON response',
+    'Go Mail inbox with a message open in the reading pane',
+    'Go Board kanban board with To do, In progress and Done lanes',
+  ],
   'shopping-list': [
     'Shopping List app shown on three phone screens',
     'Shopping List architecture diagram',

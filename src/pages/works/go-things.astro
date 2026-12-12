@@ -1,0 +1,49 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjectImages } from '../../data/projectImages';
+---
+
+<ProjectPage
+  title="Go Things"
+  description="A suite of local-first Windows desktop apps built with Go."
+  icon="/icons/go-things.png"
+  images={getProjectImages('go-things')}
+  sections={[
+    {
+      title: 'What it is',
+      items: [
+        { text: 'A small suite of independent Windows desktop apps built with Go and MyGo. Each app keeps its data on your machine — no account, no cloud — and Go Hub installs, updates and launches the rest.' },
+      ],
+    },
+    {
+      title: 'Apps',
+      items: [
+        { text: 'Go Post — send HTTP requests, organise them in collections and switch between environments.' },
+        { text: 'Go Mail — read and send mail over IMAP/SMTP with several accounts and provider presets.' },
+        { text: 'Go Board — plan work on kanban boards, with a separate set of boards for every workspace.' },
+        { text: 'Go Hub — a store for the suite: install, update, launch and uninstall the apps from a release catalog.' },
+      ],
+    },
+    {
+      title: 'Features',
+      items: [
+        { text: 'Theme editor in Go Post, Go Mail and Go Board: built-in palettes or your own theme with a tinted window chrome, coloured workspace and gradient background, plus a desktop window material.' },
+        { text: 'Go Hub reads its catalog from the latest GitHub release, so new apps and updates appear without reinstalling the hub.' },
+        { text: 'Per-user installs with silent setup and uninstall — no elevation, no background service.' },
+      ],
+    },
+    {
+      title: 'Built with',
+      items: [
+        { text: 'Go and MyGo, with NSIS installers for Windows 10/11' },
+      ],
+    },
+    {
+      title: 'Get it',
+      items: [
+        { text: 'Download the Go Hub installer', href: 'https://github.com/BryanVanWinnendael/Go-Things/releases/latest' },
+        { text: 'Go Things (GitHub)', href: 'https://github.com/BryanVanWinnendael/Go-Things' },
+      ],
+    },
+  ]}
+/>

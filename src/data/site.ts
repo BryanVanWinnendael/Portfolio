@@ -76,6 +76,12 @@ export const projectGroups = [
         href: '/works/plouto',
       },
       {
+        name: 'Go Things',
+        icon: '/icons/go-things.png',
+        note: 'A suite of local-first Windows desktop apps built with Go — an HTTP client, mail client and kanban boards, installed and updated from one hub.',
+        href: '/works/go-things',
+      },
+      {
         name: 'Shopping List',
         icon: '/icons/shopping-list.png',
         note: 'Collaborative shopping list and recipe app with real-time sync, built with Expo, React Native and a Go microservice backend.',
