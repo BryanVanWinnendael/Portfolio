@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from '../layouts/Layout.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Item {
   text: string;
@@ -29,7 +30,8 @@ interface Props {
 const { title, description, icon, sections, images = [] } = Astro.props;
 const sectionId = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
-const isPhoneGallery = images.some((image) => image.src.height > image.src.width);
+const isStripGallery =
+  images.length >= 4 || images.some((image) => image.src.height > image.src.width);
 const widthsFor = (width: number) => [...[560, 1120].filter((candidate) => candidate < width), width];
 
 const githubPath =
@@ -45,7 +47,10 @@ const isGithub = (href: string) => {
 
 <Layout title={`${title} — Bryan Van Winnendael`} description={description}>
   <div class="project-page">
-    <a class="project-back" href="/" data-back-to-projects>&larr; All projects</a>
+    <div class="project-top">
+      <a class="project-back" href="/" data-back-to-projects>&larr; All projects</a>
+      <ThemeToggle />
+    </div>
 
     <header class="project-brand">
       <img
@@ -63,9 +68,9 @@ const isGithub = (href: string) => {
     <main id="main" class="project-content" tabindex="-1">
       {images.length > 0 && (
         <section
-          class:list={['project-gallery', { 'project-gallery--strip': isPhoneGallery }]}
+          class:list={['project-gallery', { 'project-gallery--strip': isStripGallery }]}
           aria-label={`${title} screenshots`}
-          tabindex={isPhoneGallery ? 0 : undefined}
+          tabindex={isStripGallery ? 0 : undefined}
         >
           {images.map((image, index) => (
             <figure
@@ -74,17 +79,51 @@ const isGithub = (href: string) => {
                 { 'project-shot--portrait': image.src.height > image.src.width },
               ]}
             >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                widths={widthsFor(image.src.width)}
-                sizes="(max-width: 600px) calc(100vw - 40px), 560px"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
+              <button
+                type="button"
+                class="project-shot-open"
+                data-lightbox-open={index}
+                aria-label={`View larger: ${image.alt}`}
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  widths={widthsFor(image.src.width)}
+                  sizes="(max-width: 600px) calc(100vw - 40px), 560px"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </button>
             </figure>
           ))}
         </section>
+      )}
+
+      {images.length > 0 && (
+        <dialog class="lightbox" data-lightbox aria-label={`${title} screenshot viewer`}>
+          <img
+            class="lightbox-img"
+            src={images[0].src.src}
+            alt={images[0].alt}
+            loading="lazy"
+            decoding="async"
+            data-lightbox-img
+          />
+          <button type="button" class="lightbox-btn lightbox-close" data-lightbox-close aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          </button>
+          {images.length > 1 && (
+            <>
+              <button type="button" class="lightbox-btn lightbox-prev" data-lightbox-step="-1" aria-label="Previous screenshot">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+              </button>
+              <button type="button" class="lightbox-btn lightbox-next" data-lightbox-step="1" aria-label="Next screenshot">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+              </button>
+              <p class="lightbox-count" data-lightbox-count aria-live="polite"></p>
+            </>
+          )}
+        </dialog>
       )}
 
       {sections.map((section) => (
@@ -159,12 +198,62 @@ const isGithub = (href: string) => {
     });
   };
 
+  const bindLightbox = () => {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+    if (!dialog || dialog.dataset.bound === 'true') return;
+    dialog.dataset.bound = 'true';
+
+    const view = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const count = dialog.querySelector<HTMLElement>('[data-lightbox-count]');
+    const shots = [...document.querySelectorAll<HTMLImageElement>('[data-lightbox-open] img')];
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + shots.length) % shots.length;
+      const source = shots[current];
+      view.loading = 'eager';
+      view.removeAttribute('srcset');
+      view.src = source.currentSrc || source.src;
+      if (source.srcset) {
+        view.sizes = '100vw';
+        view.srcset = source.srcset;
+      }
+      view.alt = source.alt;
+      if (count) count.textContent = `${current + 1} / ${shots.length}`;
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        show(Number(button.dataset.lightboxOpen));
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelectorAll<HTMLButtonElement>('[data-lightbox-step]').forEach((button) => {
+      button.addEventListener('click', () => show(current + Number(button.dataset.lightboxStep)));
+    });
+
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (shots.length < 2) return;
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+    });
+  };
+
   const globalScope = window as Window & { __projectBackLinksBound?: boolean };
   if (!globalScope.__projectBackLinksBound) {
     globalScope.__projectBackLinksBound = true;
     document.addEventListener('astro:page-load', bindBackLinks);
+    document.addEventListener('astro:page-load', bindLightbox);
   }
   bindBackLinks();
+  bindLightbox();
 </script>
 
 <style>

@@ -26,6 +26,30 @@ const { title, description } = Astro.props;
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const pick = () => {
+          let stored = null;
+          try {
+            stored = localStorage.getItem('theme');
+          } catch {}
+          if (stored === 'light' || stored === 'dark') return stored;
+          return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        };
+        const apply = (doc) => {
+          const theme = pick();
+          doc.documentElement.dataset.theme = theme;
+          doc
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', theme === 'light' ? '#f6f4ef' : '#0c0b0a');
+        };
+        apply(document);
+        if (!window.__themeSwapBound) {
+          window.__themeSwapBound = true;
+          document.addEventListener('astro:before-swap', (event) => apply(event.newDocument));
+        }
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>

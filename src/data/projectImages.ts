@@ -18,6 +18,13 @@ const altText: Record<string, string[]> = {
     'Go Mail inbox with a message open in the reading pane',
     'Go Board kanban board with To do, In progress and Done lanes',
   ],
+  'belgian-train': [
+    'Belgian Train showing true-scale 3D trains between buildings at Brussel-Noord',
+    'Belgian Train country view of Belgium with a train shown as a dot near Mechelen',
+    'Belgian Train city view with the IC 3033 line-number pill near Mechelen',
+    'Belgian Train street view with true-scale train cars on the tracks',
+    'Belgian Train detail panel for IC 3033 with its route highlighted along the rails',
+  ],
   'shopping-list': [
     'Shopping List app shown on three phone screens',
     'Shopping List architecture diagram',

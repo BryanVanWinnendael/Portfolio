@@ -1,0 +1,43 @@
+---
+interface Props {
+  name: string;
+  icon: string;
+  note: string;
+  href: string;
+}
+
+const { name, icon, note, href } = Astro.props;
+const slug = href.split('/').filter(Boolean).pop();
+---
+
+<li>
+  <a class="catalog-row" href={href}>
+    <img
+      class="tile"
+      src={icon}
+      alt=""
+      width="28"
+      height="28"
+      transition:name={`project-icon-${slug}`}
+    />
+    <span>
+      <span class="catalog-name" transition:name={`project-title-${slug}`}>
+        {name}
+      </span>
+      <span class="catalog-note">{note}</span>
+    </span>
+    <svg
+      class="out-arrow"
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"></path>
+    </svg>
+  </a>
+</li>

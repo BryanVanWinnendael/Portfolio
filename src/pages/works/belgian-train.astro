@@ -1,0 +1,51 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjectImages } from '../../data/projectImages';
+---
+
+<ProjectPage
+  title="Belgian Train"
+  description="A live map of every running SNCB/NMBS train in Belgium."
+  icon="/icons/belgian-train.png"
+  images={getProjectImages('belgian-train')}
+  sections={[
+    {
+      title: 'What it is',
+      items: [
+        { text: 'An interactive map of the trains running in Belgium right now. Stations, timetables, delays, cancellations and compositions come from the iRail API. There is no public train GPS feed, so positions and speeds are estimated from the timetable plus the reported delays — and the app says so.' },
+      ],
+    },
+    {
+      title: 'Features',
+      items: [
+        { text: 'Three levels of detail: a dot across the country, an upright line-number pill at city zoom and true-scale 3D cars built from the real iRail composition at street zoom.' },
+        { text: 'Trains follow the actual tracks on a rail graph built from OpenStreetMap, down to the platform where OSM tags it.' },
+        { text: 'Search, category and delay filters, a train list, and a detail panel with predicted times per stop and a follow camera.' },
+        { text: 'Station departure boards with platforms and delays, built from trains already in memory — no extra API calls.' },
+        { text: 'Current disruptions and planned works, matched to the trains whose route they may affect.' },
+        { text: 'Dark mode, 3D buildings, a 2D/3D toggle and a map kept to the Benelux.' },
+      ],
+    },
+    {
+      title: 'Built with',
+      items: [
+        { text: 'Go server with REST and a WebSocket that sends a snapshot, then once-a-second diffs' },
+        { text: 'TypeScript, Vite, MapLibre GL JS and deck.gl, with PMTiles for rails and buildings' },
+        { text: 'Vitest, Go tests and Playwright end-to-end tests; Docker images published to GHCR' },
+      ],
+    },
+    {
+      title: 'Being a good API citizen',
+      items: [
+        { text: 'iRail is a free community API, so every request goes through one token bucket capped at 3 requests per second, with Retry-After backoff on 429s and caching for compositions and routes.' },
+      ],
+    },
+    {
+      title: 'Get it',
+      items: [
+        { text: 'Live map', href: 'https://belgiantrain.bryanvanw.me' },
+        { text: 'Belgian Train (GitHub)', href: 'https://github.com/BryanVanWinnendael/Belgian-Train' },
+      ],
+    },
+  ]}
+/>

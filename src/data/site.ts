@@ -62,56 +62,53 @@ export const experience = [
       'Architected and implemented the frontend with Next.js and TailwindCSS.',
     ],
     stack: ['Python', 'FastAPI', 'Next.js', 'Tailwind CSS', 'Docker'],
-  },
-];
-
-export const projectGroups = [
-  {
-    label: 'Selected work',
     projects: [
-      {
-        name: 'Plouto',
-        icon: '/icons/plouto.png',
-        note: 'A private, local-only net worth tracker for iPhone. Manual balance snapshots, history charts and comparison — no account, bank link or cloud.',
-        href: '/works/plouto',
-      },
-      {
-        name: 'Go Things',
-        icon: '/icons/go-things.png',
-        note: 'A suite of local-first Windows desktop apps built with Go — an HTTP client, mail client and kanban boards, installed and updated from one hub.',
-        href: '/works/go-things',
-      },
-      {
-        name: 'Shopping List',
-        icon: '/icons/shopping-list.png',
-        note: 'Collaborative shopping list and recipe app with real-time sync, built with Expo, React Native and a Go microservice backend.',
-        href: '/works/shopping-list',
-      },
-      {
-        name: 'Noted',
-        icon: '/icons/noted.png',
-        note: 'A note taking app combining Notion and Obsidian, built with Electron, React and Editor.js.',
-        href: '/works/noted',
-      },
-      {
-        name: 'Harbor',
-        icon: '/icons/harbor.png',
-        note: 'A web app for managing Docker containers, images and databases on your server, built with Go and HTMX.',
-        href: '/works/harbor',
-      },
       {
         name: 'Netweb',
         icon: '/icons/netweb.png',
         note: 'A network management app for Imec: host lookups, port management and guest accounts.',
         href: '/works/netweb',
       },
-      {
-        name: 'Point Cloud Processor',
-        icon: '/icons/point-cloud.png',
-        note: 'Desktop app that detects planes in point clouds using RANSAC, built with Python and PyQt5.',
-        href: '/works/point-cloud-processor',
-      },
     ],
+  },
+];
+
+export const projects = [
+  {
+    name: 'Belgian Train',
+    icon: '/icons/belgian-train.png',
+    note: 'A live map of every running SNCB/NMBS train in Belgium, from country-wide dots down to true-scale 3D trains, built with Go, MapLibre and deck.gl.',
+    href: '/works/belgian-train',
+  },
+  {
+    name: 'Go Things',
+    icon: '/icons/go-things.png',
+    note: 'A suite of local-first Windows desktop apps built with Go — an HTTP client, mail client and kanban boards, installed and updated from one hub.',
+    href: '/works/go-things',
+  },
+  {
+    name: 'Plouto',
+    icon: '/icons/plouto.png',
+    note: 'A private, local-only net worth tracker for iPhone. Manual balance snapshots, history charts and comparison — no account, bank link or cloud.',
+    href: '/works/plouto',
+  },
+  {
+    name: 'Shopping List',
+    icon: '/icons/shopping-list.png',
+    note: 'Collaborative shopping list and recipe app with real-time sync, built with Expo, React Native and a Go microservice backend.',
+    href: '/works/shopping-list',
+  },
+  {
+    name: 'Noted',
+    icon: '/icons/noted.png',
+    note: 'A note taking app combining Notion and Obsidian, built with Electron, React and Editor.js.',
+    href: '/works/noted',
+  },
+  {
+    name: 'Harbor',
+    icon: '/icons/harbor.png',
+    note: 'A web app for managing Docker containers, images and databases on your server, built with Go and HTMX.',
+    href: '/works/harbor',
   },
 ];
 
@@ -123,6 +120,14 @@ export const education = [
     url: 'https://www.ucll.be/en',
     story:
       'Specialisation in Software Development. Graduated cum laude.',
+    projects: [
+      {
+        name: 'Point Cloud Processor',
+        icon: '/icons/point-cloud.png',
+        note: 'Desktop app that detects planes in point clouds using RANSAC, built with Python and PyQt5.',
+        href: '/works/point-cloud-processor',
+      },
+    ],
   },
 ];
 
