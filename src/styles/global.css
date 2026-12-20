@@ -365,7 +365,6 @@ html[data-theme-switching]::view-transition-new(root) {
 }
 
 .intro-copy a,
-.contact-alt a,
 .fineprint a {
   color: var(--ink);
   text-decoration: underline;
@@ -376,7 +375,6 @@ html[data-theme-switching]::view-transition-new(root) {
 }
 
 .intro-copy a:hover,
-.contact-alt a:hover,
 .fineprint a:hover {
   text-decoration-color: var(--accent-2);
 }
@@ -769,11 +767,6 @@ textarea {
   color: var(--danger);
 }
 
-.contact-alt {
-  margin-top: 22px;
-  color: var(--stone);
-  font-size: 14px;
-}
 
 .project-page {
   width: min(100% - 40px, var(--col));

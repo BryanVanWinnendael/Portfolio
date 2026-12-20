@@ -109,9 +109,6 @@ const nav = [
             aria-label={`${site.company.name} website (opens in a new tab)`}
           >{site.company.name}</a>
         </p>
-        <p>
-          Say hello at <a href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
       </div>
     </section>
 
@@ -244,9 +241,6 @@ const nav = [
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </div>
       </form>
-      <p class="contact-alt">
-        Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
     </section>
   </main>
 
@@ -330,7 +324,7 @@ const nav = [
       } catch (error) {
         console.error(error);
         if (status) {
-          status.textContent = 'Could not send your message. Please email me directly.';
+          status.textContent = 'Could not send your message. Please try again later.';
           status.dataset.tone = 'error';
         }
       } finally {

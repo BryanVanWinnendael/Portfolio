@@ -10,7 +10,6 @@ export const site = {
   },
   tagline: 'software developer at',
   intro: 'Software developer based in Belgium. I build backend systems for',
-  email: 'bryan@vanwinnendael.be',
   cv: '/cv.pdf',
   socials: {
     github: 'https://github.com/BryanVanWinnendael',
