@@ -12,32 +12,41 @@ import { getProjectImages } from '../../data/projectImages';
     {
       title: 'What it is',
       items: [
-        { text: 'An interactive map of the trains running in Belgium right now. Stations, timetables, delays, cancellations and compositions come from the iRail API. There is no public train GPS feed, so positions and speeds are estimated from the timetable plus the reported delays — and the app says so.' },
+        { text: 'An interactive map of the trains running in Belgium right now. Timetables, delays, cancellations and platforms come from the NMBS/SNCB open GTFS and GTFS-RT feeds; stations, occupancy, disruptions and compositions come from the iRail API. There is no public train GPS feed, so positions and speeds are estimated from the timetable plus the reported delays — and the app says so.' },
       ],
     },
     {
       title: 'Features',
       items: [
-        { text: 'Three levels of detail: a dot across the country, an upright line-number pill at city zoom and true-scale 3D cars built from the real iRail composition at street zoom.' },
+        { text: 'Three levels of detail: a dot across the country, a band with an upright line-number pill at city zoom and true-scale cars built from the real iRail composition at street zoom — flat in 2D, 3D models when tilted.' },
         { text: 'Trains follow the actual tracks on a rail graph built from OpenStreetMap, down to the platform where OSM tags it.' },
-        { text: 'Search, category and delay filters, a train list, and a detail panel with predicted times per stop and a follow camera.' },
-        { text: 'Station departure boards with platforms and delays, built from trains already in memory — no extra API calls.' },
+        { text: 'Search, category, line and delay filters, and a train card with predicted times, platforms and occupancy per stop.' },
+        { text: 'Train details per carriage: first- and second-class seats, toilet, air conditioning, bike and wheelchair space, power sockets.' },
+        { text: 'Station departure boards for the next three hours with platform changes highlighted, built from trains already in memory.' },
         { text: 'Current disruptions and planned works, matched to the trains whose route they may affect.' },
-        { text: 'Dark mode, 3D buildings, a 2D/3D toggle and a map kept to the Benelux.' },
+        { text: 'Dark mode, 3D buildings, an OpenRailwayMap overlay and a map kept to the Benelux.' },
+      ],
+    },
+    {
+      title: 'Train views',
+      items: [
+        { text: 'Follow keeps the map centred on a train at your own zoom and tilt.' },
+        { text: 'Cab view puts you in the driver’s seat, with a dashboard showing speed, brake pressure, the next stop and the delay.' },
+        { text: 'Ride along circles the train through four camera shots, with trip progress and a height profile of the whole route.' },
       ],
     },
     {
       title: 'Built with',
       items: [
-        { text: 'Go server with REST and a WebSocket that sends a snapshot, then once-a-second diffs' },
+        { text: 'Go server that parses the daily GTFS timetable and polls GTFS-RT, with REST and a WebSocket that sends a snapshot, then once-a-second diffs' },
         { text: 'TypeScript, Vite, MapLibre GL JS and deck.gl, with PMTiles for rails and buildings' },
-        { text: 'Vitest, Go tests and Playwright end-to-end tests; Docker images published to GHCR' },
+        { text: 'Vitest, Go tests and Playwright end-to-end tests; multi-arch Docker images published to GHCR' },
       ],
     },
     {
       title: 'Being a good API citizen',
       items: [
-        { text: 'iRail is a free community API, so every request goes through one token bucket capped at 3 requests per second, with Retry-After backoff on 429s and caching for compositions and routes.' },
+        { text: 'iRail is a free community API, so every request goes through one token bucket capped at 3 requests per second, with caching for compositions. Trip updates are polled every 30 seconds while someone has the map open and every 5 minutes otherwise.' },
       ],
     },
     {

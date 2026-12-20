@@ -12,18 +12,21 @@ const altText: Record<string, string[]> = {
     'Plouto accounts list with balances and observation dates',
     'Plouto settings with appearance, backup, app lock and privacy',
   ],
-  'go-things': [
-    'Go Hub store with the featured app and the list of apps in the suite',
-    'Go Post HTTP workspace with a request and its JSON response',
-    'Go Mail inbox with a message open in the reading pane',
-    'Go Board kanban board with To do, In progress and Done lanes',
+  oxide: [
+    'Oxide Hub store with Oxide Post featured and the installed apps of the suite',
+    'Oxide Post HTTP workspace with a GET request and its JSON response',
+    'Oxide Mail inbox with a message open in the reading pane',
+    'Oxide Board kanban board with To do, In progress and Done lanes',
   ],
   'belgian-train': [
-    'Belgian Train showing true-scale 3D trains between buildings at Brussel-Noord',
+    'Belgian Train showing coupled 3D train sets of IC 2341 between buildings in Brussels',
+    'Belgian Train following IC 3216 to Dendermonde, with its train card and upcoming stops',
+    'Belgian Train details for IC 3216 listing each carriage with seats and facilities',
+    'Belgian Train cab view of IC 3216 with speed, brake pressure and next stop on the dashboard',
+    'Belgian Train ride-along view behind IC 3216 with trip progress and a height profile',
     'Belgian Train country view of Belgium with a train shown as a dot near Mechelen',
     'Belgian Train city view with the IC 3033 line-number pill near Mechelen',
     'Belgian Train street view with true-scale train cars on the tracks',
-    'Belgian Train detail panel for IC 3033 with its route highlighted along the rails',
   ],
   'shopping-list': [
     'Shopping List app shown on three phone screens',

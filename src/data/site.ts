@@ -81,10 +81,10 @@ export const projects = [
     href: '/works/belgian-train',
   },
   {
-    name: 'Go Things',
-    icon: '/icons/go-things.png',
-    note: 'A suite of local-first Windows desktop apps built with Go — an HTTP client, mail client and kanban boards, installed and updated from one hub.',
-    href: '/works/go-things',
+    name: 'Oxide',
+    icon: '/icons/oxide.png',
+    note: 'A suite of local-first Windows desktop apps written in Rust with GPUI — an HTTP client, mail client and kanban boards, installed and updated from one hub.',
+    href: '/works/oxide',
   },
   {
     name: 'Plouto',

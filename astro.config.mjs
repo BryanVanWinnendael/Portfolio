@@ -7,4 +7,7 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   integrations: [react()],
+  redirects: {
+    '/works/go-things': '/works/oxide',
+  },
 });

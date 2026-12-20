@@ -1,0 +1,51 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjectImages } from '../../data/projectImages';
+---
+
+<ProjectPage
+  title="Oxide"
+  description="A suite of local-first Windows desktop apps written in Rust with GPUI."
+  icon="/icons/oxide.png"
+  images={getProjectImages('oxide')}
+  sections={[
+    {
+      title: 'What it is',
+      items: [
+        { text: 'A small suite of independent Windows desktop apps written in Rust with GPUI. Each app keeps its data on your machine — no account, no cloud — and Oxide Hub installs, updates and launches the rest.' },
+        { text: 'The suite started out as Go Things, written in Go. The Rust rewrite copies the data of the old Go builds on first start, so nothing is lost when switching.' },
+      ],
+    },
+    {
+      title: 'Apps',
+      items: [
+        { text: 'Oxide Post — an HTTP workspace: send requests, organise them in collections and folders, switch environments with variables, and keep a request history.' },
+        { text: 'Oxide Mail — a focused IMAP/SMTP client with several accounts, provider presets that set themselves up, folders, search and attachments.' },
+        { text: 'Oxide Board — kanban boards per workspace, with draggable cards, labels, due dates, checklists, lane limits and filtering.' },
+        { text: 'Oxide Hub — a store for the suite: install, update, launch and uninstall the apps from a release catalog.' },
+      ],
+    },
+    {
+      title: 'Features',
+      items: [
+        { text: 'Theme editor in Oxide Post, Mail and Board: Dark, Light, System or extra palettes, or your own theme with a tinted window chrome, coloured workspace and gradient background, plus a desktop window material.' },
+        { text: 'Oxide Hub reads its catalog from the latest GitHub release, so new apps and updates appear without reinstalling the hub. If the catalog can’t be reached, the built-in list stays usable.' },
+        { text: 'Per-user installs with silent setup and uninstall — no elevation, no background service. Installed state is read straight from the Windows uninstall registry.' },
+      ],
+    },
+    {
+      title: 'Built with',
+      items: [
+        { text: 'Rust, GPUI and gpui-component, with NSIS installers for Windows 10/11' },
+        { text: 'GitHub Actions release workflow that rebuilds only the apps whose version changed and reuses the other installers' },
+      ],
+    },
+    {
+      title: 'Get it',
+      items: [
+        { text: 'Download the Oxide Hub installer', href: 'https://github.com/BryanVanWinnendael/Oxide/releases/latest' },
+        { text: 'Oxide (GitHub)', href: 'https://github.com/BryanVanWinnendael/Oxide' },
+      ],
+    },
+  ]}
+/>
