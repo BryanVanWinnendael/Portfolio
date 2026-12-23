@@ -88,7 +88,7 @@ export const projects = [
   {
     name: 'Plouto',
     icon: '/icons/plouto.png',
-    note: 'A private, local-only net worth tracker for iPhone. Manual balance snapshots, history charts and comparison — no account, bank link or cloud.',
+    note: 'A private, local-only net worth buddy for iPhone. Manual check-ins, spending, history charts and a small mascot — no account, bank link or cloud.',
     href: '/works/plouto',
   },
   {

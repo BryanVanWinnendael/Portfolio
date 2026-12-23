@@ -7,10 +7,14 @@ const modules = import.meta.glob<ImageMetadata>('../assets/projects/*/*.webp', {
 
 const altText: Record<string, string[]> = {
   plouto: [
-    'Plouto overview with the latest net worth and a growth chart',
-    'Plouto history with an allocation donut chart',
-    'Plouto accounts list with balances and observation dates',
-    'Plouto settings with appearance, backup, app lock and privacy',
+    'Plouto overview with the latest net worth, its change and an asset breakdown',
+    'Plouto spending for the month with a month-by-month bar chart',
+    'Plouto new check-in sheet for ticking accounts and typing balances',
+    'Plouto history with an allocation donut chart by category',
+    'Plouto in dark mode with a net worth bar chart by month and recent check-ins',
+    'Plouto overview after three drops in a row, with a sad mascot',
+    'Plouto settings with the privacy note, appearance and app icon picker',
+    'Plouto settings with app lock, reminder, and backup export and import',
   ],
   oxide: [
     'Oxide Hub store with Oxide Post featured and the installed apps of the suite',

@@ -5,25 +5,28 @@ import { getProjectImages } from '../../data/projectImages';
 
 <ProjectPage
   title="Plouto"
-  description="A private, local-only net worth tracker for iPhone."
+  description="Your net worth buddy — a private, local-only net worth and spending tracker for iPhone."
   icon="/icons/plouto.png"
   images={getProjectImages('plouto')}
   sections={[
     {
       title: 'What it is',
       items: [
-        { text: 'A net worth ledger for people who want to track their balances without linking a bank account, creating an online account or sending their numbers to a cloud service. You check in whenever you want; the app shows exactly how current the number is.' },
+        { text: 'A net worth tracker for people who want to follow their balances without linking a bank account, creating an online account or sending their numbers to a cloud service. You check in whenever you want; the app shows exactly how current the number is.' },
+        { text: 'Plouto, a small sprouting seed, keeps you company: it cheers for check-ins, gets a little sad after three drops in a row and perks up again when your net worth rises. Never scolding.' },
       ],
     },
     {
       title: 'Features',
       items: [
-        { text: 'Record balances as snapshots — one dated check-in, prefilled from the last observation but never marked verified until you tick it.' },
-        { text: 'A net worth or assets line chart with pinch zoom and point selection that becomes the comparison date.' },
+        { text: 'Check-ins — one dated sheet with every account prefilled from its last balance. Only the accounts you tick are recorded; the rest are left out, never counted as zero.' },
+        { text: 'Net worth or assets as a bar chart by month or year. Tap a bar to compare it with your latest total.' },
+        { text: 'Spending — one-off expenses and subscriptions by month and category, with upcoming renewals and what stopped subscriptions save you. Kept apart from your net worth.' },
         { text: 'Allocation by category, account or liquidity, plus yearly summaries and a category filter.' },
-        { text: 'Two-way snapshot compare with like-for-like coverage — missing accounts are never zero-filled and balance changes are never called returns.' },
-        { text: 'Multi-currency accounts with effective-dated rates stored locally; totals are marked incomplete when a rate is missing.' },
-        { text: 'Optional app lock, a monthly local reminder, and JSON backup export and import with a filename prompt.' },
+        { text: 'Two-way check-in compare with like-for-like coverage — balance changes are never called returns.' },
+        { text: 'Accounts in different currencies; totals are marked incomplete when a conversion rate is missing.' },
+        { text: 'Light, dark, true black or system appearance, with a choice of app icons.' },
+        { text: 'Optional app lock, a monthly local reminder, and JSON backup export and import.' },
         { text: 'Stale and never-observed accounts are flagged so an old balance never reads as live data.' },
       ],
     },
@@ -31,21 +34,21 @@ import { getProjectImages } from '../../data/projectImages';
       title: 'Built with',
       items: [
         { text: 'Expo + React Native + TypeScript, Expo Router and app-private SQLite' },
-        { text: 'decimal.js for exact money math, react-native-svg for the charts and Reanimated for motion' },
+        { text: 'decimal.js for exact money math, react-native-svg for the charts and mascot, and Reanimated for motion' },
       ],
     },
     {
       title: 'Privacy',
       items: [
         { text: 'No backend, account, login, sync, bank APIs, analytics, ads or tracking SDKs — the app makes no financial network calls.' },
-        { text: 'All data stays in local SQLite on the device; exported JSON backups are plain text and are never uploaded.' },
+        { text: 'All data stays in local SQLite on the device; exported JSON backups are unencrypted and are never uploaded by the app.' },
       ],
     },
     {
       title: 'Get it',
       items: [
-        { text: 'Official site — download for iPhone', href: 'https://plouto.bryanvanw.me' },
-        { text: 'Plouto (GitHub)', href: 'https://github.com/BryanVanWinnendael/Plouto' },
+        { text: 'Download on the App Store', href: 'https://apps.apple.com/app/plouto-05a63c/id6822832648' },
+        { text: 'Official site', href: 'https://plouto.bryanvanw.me' },
       ],
     },
   ]}
