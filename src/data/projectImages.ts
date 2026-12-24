@@ -43,10 +43,14 @@ const altText: Record<string, string[]> = {
     'Noted gallery and workspace view',
   ],
   harbor: [
-    'Harbor container actions menu',
-    'Harbor container list with resource usage',
-    'Harbor container details and logs',
-    'Harbor system information and storage',
+    'Harbor container list with running containers, CPU and memory use, and a grouped Compose project',
+    'Harbor container page with CPU and memory graphs and logs',
+    'Harbor analytics with a day of CPU, memory, network and disk history and the biggest spikes',
+    'Harbor new app dialog with PostgreSQL, MySQL, Redis and WordPress',
+    'Harbor volumes and networks with the containers that use them',
+    'Harbor email alert settings',
+    'Harbor command palette listing pages and containers',
+    'Harbor container list in the light theme',
   ],
   netweb: [
     'Netweb host lookup screen',

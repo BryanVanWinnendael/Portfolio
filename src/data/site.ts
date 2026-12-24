@@ -106,7 +106,7 @@ export const projects = [
   {
     name: 'Harbor',
     icon: '/icons/harbor.png',
-    note: 'A web app for managing Docker containers, images and databases on your server, built with Go and HTMX.',
+    note: 'A dashboard for the Docker containers on your own server, with live logs, usage history, email alerts and one-click apps, built with Go and HTMX.',
     href: '/works/harbor',
   },
 ];

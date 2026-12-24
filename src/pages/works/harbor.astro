@@ -5,37 +5,39 @@ import { getProjectImages } from '../../data/projectImages';
 
 <ProjectPage
   title="Harbor"
-  description="A web app for managing Docker containers on your server."
+  description="A dashboard for the Docker containers on your own server."
   icon="/icons/harbor.png"
   images={getProjectImages('harbor')}
   sections={[
     {
       title: 'What it is',
       items: [
-        { text: 'A web app for managing Docker containers on your server — focused on operators, not app developers.' },
+        { text: 'A self-hosted dashboard for the Docker containers on your own server: see what is running, find out what went wrong and fix it from the browser, also on your phone.' },
       ],
     },
     {
       title: 'Features',
       items: [
-        { text: 'Create, start, stop and delete containers.' },
-        { text: 'Execute commands inside a container.' },
-        { text: 'Manage images and pull new ones.' },
-        { text: 'Create MySQL databases from the dashboard.' },
-        { text: 'Monitor container and image resources with analytics.' },
-        { text: 'Prune your Docker environment from the UI.' },
+        { text: 'Start, stop, restart, pause, recreate and remove containers, one by one or several at once, with Compose projects grouped together.' },
+        { text: 'Live logs with search and download, live resource use, and a terminal for running commands inside a container.' },
+        { text: 'A week of CPU, memory, network and disk history, with the biggest spikes linked to the graphs and logs of that moment.' },
+        { text: 'Optional email alerts when a container crashes, runs out of memory, turns unhealthy or uses far more than normal.' },
+        { text: 'PostgreSQL, MySQL, Redis and WordPress in one click, with data kept in a volume and private to the Docker host by default.' },
+        { text: 'Pull images with progress, and see which containers use each image, volume and network before removing it.' },
+        { text: 'Every container’s environment variables in one place, with secrets hidden until you reveal them.' },
+        { text: 'A command palette on Ctrl+K, one place to clean up unused resources, and light, dark and black themes.' },
       ],
     },
     {
       title: 'Built with',
       items: [
-        { text: 'Go, Air, SQLite, Tailwind CSS and HTMX' },
+        { text: 'Go with Echo and templ, SQLite, HTMX, Alpine.js and Tailwind CSS' },
       ],
     },
     {
       title: 'Use',
       items: [
-        { text: 'Follow the README for requirements and the docker-compose instructions to run the app locally.' },
+        { text: 'Run it with Docker Compose; the README covers the setup and the first login.' },
       ],
     },
     {
